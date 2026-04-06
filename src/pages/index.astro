@@ -3,47 +3,478 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const skills = {
+  "AI & Machine Learning": ["Python", "Machine Learning", "Artificial Intelligence", "NLP", "Deep Learning"],
+  "Web Development": ["HTML", "CSS", "JavaScript", "Kotlin", "Web Design"],
+  "Tools & Platforms": ["Git", "GitHub", "VS Code", "Google Colab", "Jupyter Notebook"],
+};
+
+const stats = [
+  { value: "2nd", label: "Year BTech" },
+  { value: "6+", label: "Projects" },
+  { value: "AIML", label: "Specialization" },
+  { value: "2028", label: "Graduating" },
+];
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+
+  <body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particleCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+
+    <div style="position:relative;z-index:1;" class="min-h-screen flex flex-col">
+      <Header />
+
+      <main class="flex-grow w-full">
+
+        <!-- ===== HERO SECTION ===== -->
+        <section id="home" style="min-height: 100vh; display: flex; align-items: center;">
+          <div style="max-width: 1200px; margin: 0 auto; padding: 6rem 2rem 4rem; width:100%; display:flex; align-items:center; justify-content:space-between; gap:4rem; flex-wrap:wrap;">
+
+            <!-- Left: Text -->
+            <div class="animate-fade-left" style="flex:1; min-width:280px;">
+              <div style="display:inline-block; padding:6px 16px; border-radius:100px; border:1px solid rgba(0,212,255,0.3); background:rgba(0,212,255,0.07); margin-bottom:1.5rem;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#00d4ff; letter-spacing:0.1em;">
+                  &gt; Available for Internships_
+                </span>
+              </div>
+
+              <div style="font-family:'JetBrains Mono',monospace; font-size:0.9rem; color:#64748b; margin-bottom:0.5rem; letter-spacing:0.05em;">
+                Hello, World! I'm
+              </div>
+
+              <h1 style="font-family:'Outfit',sans-serif; font-size:clamp(2.8rem, 7vw, 5.5rem); font-weight:900; line-height:1.05; margin:0 0 1rem; background:linear-gradient(135deg,#00d4ff 0%,#a78bfa 50%,#06b6d4 100%); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+                Gowthami<br/>Podapati
+              </h1>
+
+              <div style="height:2.5rem; margin-bottom:1.5rem;">
+                <span id="typedText" style="font-family:'JetBrains Mono',monospace; font-size:clamp(0.9rem, 2.2vw, 1.15rem); color:#94a3b8;"></span><span style="color:#00d4ff; animation: blink 1s step-end infinite; display:inline-block; width:2px; height:1.2em; background:#00d4ff; vertical-align:middle; margin-left:2px;"></span>
+              </div>
+
+              <p style="color:#64748b; font-size:1.05rem; line-height:1.8; max-width:480px; margin-bottom:2.5rem;">
+                BTech AIML student at QIS College of Engineering and Technology, passionate about building intelligent systems and modern web applications.
+              </p>
+
+              <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                <a href="#projects" class="glow-btn" style="display:inline-flex; align-items:center; gap:8px; padding:14px 28px; background:linear-gradient(135deg,#00d4ff,#7c3aed); color:#fff; border-radius:10px; font-weight:600; font-size:0.95rem; text-decoration:none; border:none;">
+                  View Projects →
+                </a>
+                <a href="/Gowthami_resume.pdf" download class="glow-btn glass" style="display:inline-flex; align-items:center; gap:8px; padding:14px 28px; color:#e2e8f0; border-radius:10px; font-weight:600; font-size:0.95rem; text-decoration:none;">
+                  Download Resume ↓
+                </a>
+              </div>
+
+              <!-- Social Links -->
+              <div style="display:flex; gap:1rem; margin-top:2rem;">
+                <a href="https://github.com/gowthamipodapati-gowthami" target="_blank" style="display:flex; align-items:center; gap:6px; color:#64748b; text-decoration:none; font-size:0.875rem; transition:color 0.2s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color='#64748b'">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                  GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/gowthami-podapati-788825337" target="_blank" style="display:flex; align-items:center; gap:6px; color:#64748b; text-decoration:none; font-size:0.875rem; transition:color 0.2s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color='#64748b'">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  LinkedIn
+                </a>
+                <a href="mailto:gowthamipodapati@gmail.com" style="display:flex; align-items:center; gap:6px; color:#64748b; text-decoration:none; font-size:0.875rem; transition:color 0.2s;" onmouseover="this.style.color='#00d4ff'" onmouseout="this.style.color='#64748b'">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  Email
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Profile Photo -->
+            <div class="animate-fade-right animate-float" style="flex-shrink:0; display:flex; justify-content:center;">
+              <div class="profile-glow-ring">
+                <div style="width:clamp(220px,30vw,320px); height:clamp(220px,30vw,320px); border-radius:50%; overflow:hidden; position:relative; z-index:1;">
+                  <img
+                    src="/profile-trimmed.png"
+                    alt="Gowthami Podapati"
+                    style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block; border:none; box-shadow:none;"
+                  />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about" class="reveal" style="padding:5rem 2rem; background:rgba(255,255,255,0.01); border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div class="section-label">— About Me</div>
+            <h2 class="section-title">Who I Am</h2>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; flex-wrap:wrap;" class="about-grid">
+              <div>
+                <p style="color:#94a3b8; line-height:1.9; font-size:1.05rem; margin-bottom:1.25rem;">
+                  I'm <span style="color:#00d4ff; font-weight:600;">Gowthami Podapati</span>, a second-year BTech student specializing in <span style="color:#a78bfa; font-weight:600;">Artificial Intelligence and Machine Learning</span> at QIS College of Engineering and Technology (Expected 2028).
+                </p>
+                <p style="color:#64748b; line-height:1.9; font-size:1rem; margin-bottom:1.25rem;">
+                  I'm driven by a passion for building intelligent systems that make a difference. From exploring neural networks to crafting web applications, I love turning complex ideas into elegant solutions.
+                </p>
+                <p style="color:#64748b; line-height:1.9; font-size:1rem;">
+                  I recently completed the <span style="color:#e2e8f0; font-weight:500;">Deloitte Technology Job Simulation</span> via Forage (March 2026), gaining hands-on experience in real-world tech consultancy challenges.
+                </p>
+              </div>
+
+              <!-- Stats Grid -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                {stats.map((stat) => (
+                  <div class="glass glass-hover" style="padding:1.75rem; border-radius:16px; text-align:center;">
+                    <div style="font-size:2.25rem; font-weight:800; background:linear-gradient(135deg,#00d4ff,#7c3aed); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:0.5rem; font-family:'Outfit',sans-serif;">{stat.value}</div>
+                    <div style="font-size:0.8rem; color:#64748b; letter-spacing:0.05em; text-transform:uppercase; font-family:'JetBrains Mono',monospace;">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== SKILLS SECTION ===== -->
+        <section id="skills" class="reveal" style="padding:5rem 2rem;">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div class="section-label">— Technical Skills</div>
+            <h2 class="section-title">What I Work With</h2>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:2.5rem;">
+              {Object.entries(skills).map(([category, items]) => (
+                <div class="glass glass-hover" style="padding:2rem; border-radius:20px;">
+                  <h3 style="font-size:0.8rem; font-family:'JetBrains Mono',monospace; color:#00d4ff; letter-spacing:0.15em; text-transform:uppercase; margin:0 0 1.25rem;">{category}</h3>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                    {items.map((skill) => (
+                      <span class="skill-badge">{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section id="projects" class="reveal" style="padding:5rem 2rem; background:rgba(255,255,255,0.01); border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="max-width:1100px; margin:0 auto;">
+            <div class="section-label">— My Work</div>
+            <h2 class="section-title">GitHub Projects</h2>
+            <p style="color:#64748b; margin-bottom:3rem; font-size:1rem;">Projects I've built and pushed to GitHub.</p>
+
+            <div id="projects-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem;">
+              <!-- Projects loaded by JS -->
+              <div class="glass" style="padding:2rem; border-radius:20px; text-align:center; color:#64748b; grid-column:1/-1;">
+                Loading projects...
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== EDUCATION SECTION ===== -->
+        <section id="education" class="reveal" style="padding:5rem 2rem;">
+          <div style="max-width:900px; margin:0 auto;">
+            <div class="section-label">— Academic Background</div>
+            <h2 class="section-title">Education</h2>
+
+            <div style="margin-top:3rem; position:relative; padding-left:2rem; border-left:1px solid rgba(0,212,255,0.2);">
+
+              <!-- BTech -->
+              <div style="position:relative; margin-bottom:3rem;">
+                <div class="timeline-dot"></div>
+                <div class="glass" style="padding:1.75rem 2rem; border-radius:16px; margin-left:1rem;">
+                  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+                    <h3 style="font-size:1.2rem; font-weight:700; color:#f1f5f9; margin:0;">BTech — Artificial Intelligence & Machine Learning</h3>
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#00d4ff; background:rgba(0,212,255,0.08); padding:4px 10px; border-radius:100px; border:1px solid rgba(0,212,255,0.2); white-space:nowrap;">2024 → 2028</span>
+                  </div>
+                  <div style="color:#a78bfa; font-weight:600; margin-bottom:0.5rem;">QIS College of Engineering and Technology</div>
+                  <p style="color:#64748b; font-size:0.95rem; margin:0; line-height:1.7;">Specializing in AI methodologies, data science, machine learning, and core computer science fundamentals. Currently in 2nd year — Greater Hyderabad Area.</p>
+                </div>
+              </div>
+
+              <!-- Intermediate -->
+              <div style="position:relative;">
+                <div class="timeline-dot"></div>
+                <div class="glass" style="padding:1.75rem 2rem; border-radius:16px; margin-left:1rem;">
+                  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+                    <h3 style="font-size:1.2rem; font-weight:700; color:#f1f5f9; margin:0;">Intermediate — MPC</h3>
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#00d4ff; background:rgba(0,212,255,0.08); padding:4px 10px; border-radius:100px; border:1px solid rgba(0,212,255,0.2); white-space:nowrap;">2022 → 2024</span>
+                  </div>
+                  <div style="color:#a78bfa; font-weight:600; margin-bottom:0.5rem;">Sri Chaitanya Junior College</div>
+                  <p style="color:#64748b; font-size:0.95rem; margin:0; line-height:1.7;">Built a strong foundation in Mathematics, Physics, and Chemistry with distinction.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== EXPERIENCE & CERTIFICATIONS SECTION ===== -->
+        <section id="experience" class="reveal" style="padding:5rem 2rem; background:rgba(255,255,255,0.01); border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="max-width:900px; margin:0 auto;">
+            <div class="section-label">— Work & Certifications</div>
+            <h2 class="section-title">Experience & Certificates</h2>
+
+            <div style="margin-top:3rem; position:relative; padding-left:2rem; border-left:1px solid rgba(124,58,237,0.3);">
+
+              <!-- Innolance ML Workshop -->
+              <div style="position:relative; margin-bottom:3rem;">
+                <div class="timeline-dot" style="background:#a78bfa; box-shadow:0 0 12px rgba(167,139,250,0.6);"></div>
+                <div class="glass" style="padding:1.75rem 2rem; border-radius:16px; margin-left:1rem; border-color:rgba(167,139,250,0.15);">
+                  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem; align-items:flex-start;">
+                    <h3 style="font-size:1.2rem; font-weight:700; color:#f1f5f9; margin:0;">Machine Learning Workshop</h3>
+                    <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:#a78bfa; background:rgba(167,139,250,0.1); padding:4px 10px; border-radius:100px; border:1px solid rgba(167,139,250,0.2); white-space:nowrap;">🏅 Certificate Awarded</span>
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#00d4ff; background:rgba(0,212,255,0.08); padding:4px 10px; border-radius:100px; border:1px solid rgba(0,212,255,0.2); white-space:nowrap;">2025</span>
+                    </div>
+                  </div>
+                  <div style="color:#a78bfa; font-weight:600; margin-bottom:0.75rem;">Innolance</div>
+                  <p style="color:#64748b; font-size:0.95rem; margin:0 0 1rem; line-height:1.7;">Completed an intensive hands-on Machine Learning workshop organized by Innolance. Covered core ML concepts including supervised learning, regression, classification, model evaluation, and practical implementation using Python.</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                    <span class="skill-badge">Python</span>
+                    <span class="skill-badge">Machine Learning</span>
+                    <span class="skill-badge">Scikit-learn</span>
+                    <span class="skill-badge">Data Analysis</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deloitte Simulation -->
+              <div style="position:relative;">
+                <div class="timeline-dot" style="background:#a78bfa; box-shadow:0 0 12px rgba(167,139,250,0.6);"></div>
+                <div class="glass" style="padding:1.75rem 2rem; border-radius:16px; margin-left:1rem; border-color:rgba(167,139,250,0.15);">
+                  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem; align-items:flex-start;">
+                    <h3 style="font-size:1.2rem; font-weight:700; color:#f1f5f9; margin:0;">Technology Job Simulation</h3>
+                    <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:#a78bfa; background:rgba(167,139,250,0.1); padding:4px 10px; border-radius:100px; border:1px solid rgba(167,139,250,0.2); white-space:nowrap;">🏅 Certificate Awarded</span>
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#00d4ff; background:rgba(0,212,255,0.08); padding:4px 10px; border-radius:100px; border:1px solid rgba(0,212,255,0.2); white-space:nowrap;">March 2026</span>
+                    </div>
+                  </div>
+                  <div style="color:#a78bfa; font-weight:600; margin-bottom:0.75rem;">Deloitte via Forage</div>
+                  <p style="color:#64748b; font-size:0.95rem; margin:0 0 1rem; line-height:1.7;">Completed practical coding and development tasks simulating real-world tech consultancy challenges at one of the world's leading professional services firms.</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                    <span class="skill-badge">Tech Consulting</span>
+                    <span class="skill-badge">Problem Solving</span>
+                    <span class="skill-badge">Coding Challenges</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact" class="reveal" style="padding:5rem 2rem 8rem; background:rgba(255,255,255,0.01); border-top:1px solid rgba(255,255,255,0.05); text-align:center;">
+          <div style="max-width:800px; margin:0 auto;">
+            <div class="section-label" style="justify-content:center; display:block;">— Get In Touch</div>
+            <h2 class="section-title" style="font-size:2.8rem;">Let's Connect</h2>
+            <p style="color:#64748b; font-size:1.05rem; line-height:1.8; margin-bottom:3rem;">
+              I'm a 2nd year BTech AIML student open to internships, collaborations, and exciting opportunities. Feel free to reach out!
+            </p>
+
+            <!-- Contact Cards -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.25rem; margin-bottom:3rem; text-align:left;">
+
+              <!-- Email -->
+              <a href="mailto:gowthamipodapati@gmail.com" class="glass glass-hover" style="display:flex; align-items:center; gap:1rem; padding:1.25rem 1.5rem; border-radius:16px; text-decoration:none; color:inherit;">
+                <div style="width:44px; height:44px; border-radius:12px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem; color:#64748b; font-family:'JetBrains Mono',monospace; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2px;">Email</div>
+                  <div style="font-size:0.875rem; color:#e2e8f0; font-weight:500;">gowthamipodapati<br/>@gmail.com</div>
+                </div>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/gowthami-podapati-788825337" target="_blank" class="glass glass-hover" style="display:flex; align-items:center; gap:1rem; padding:1.25rem 1.5rem; border-radius:16px; text-decoration:none; color:inherit;">
+                <div style="width:44px; height:44px; border-radius:12px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#00d4ff"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem; color:#64748b; font-family:'JetBrains Mono',monospace; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2px;">LinkedIn</div>
+                  <div style="font-size:0.875rem; color:#e2e8f0; font-weight:500;">Gowthami Podapati</div>
+                </div>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/gowthamipodapati-gowthami" target="_blank" class="glass glass-hover" style="display:flex; align-items:center; gap:1rem; padding:1.25rem 1.5rem; border-radius:16px; text-decoration:none; color:inherit;">
+                <div style="width:44px; height:44px; border-radius:12px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#00d4ff"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem; color:#64748b; font-family:'JetBrains Mono',monospace; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2px;">GitHub</div>
+                  <div style="font-size:0.875rem; color:#e2e8f0; font-weight:500;">gowthamipodapati-<br/>gowthami</div>
+                </div>
+              </a>
+
+              <!-- Resume -->
+              <a href="/Gowthami_resume.pdf" download class="glass glass-hover" style="display:flex; align-items:center; gap:1rem; padding:1.25rem 1.5rem; border-radius:16px; text-decoration:none; color:inherit;">
+                <div style="width:44px; height:44px; border-radius:12px; background:rgba(124,58,237,0.15); border:1px solid rgba(124,58,237,0.3); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem; color:#64748b; font-family:'JetBrains Mono',monospace; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:2px;">Resume</div>
+                  <div style="font-size:0.875rem; color:#e2e8f0; font-weight:500;">Download PDF ↓</div>
+                </div>
+              </a>
+
+            </div>
+
+            <!-- Big CTA -->
+            <a href="mailto:gowthamipodapati@gmail.com" class="glow-btn" style="display:inline-flex; align-items:center; gap:8px; padding:16px 40px; background:linear-gradient(135deg,#00d4ff,#7c3aed); color:#fff; border-radius:12px; font-weight:700; font-size:1.05rem; text-decoration:none;">
+              Say Hello ✉️
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <Footer />
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script is:inline>
+
+      // ---- Particle Canvas Background ----
+      (function() {
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 70;
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        class Particle {
+          constructor() { this.reset(); }
+          reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.r = Math.random() * 1.5 + 0.3;
+            this.vx = (Math.random() - 0.5) * 0.3;
+            this.vy = (Math.random() - 0.5) * 0.3;
+            this.alpha = Math.random() * 0.4 + 0.1;
+            this.color = Math.random() > 0.5 ? '0,212,255' : '124,58,237';
+          }
+          update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+          }
+          draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+            ctx.fill();
+          }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+        function drawConnections() {
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx*dx + dy*dy);
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(0,212,255,${0.07 * (1 - dist/120)})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(p => { p.update(); p.draw(); });
+          drawConnections();
+          requestAnimationFrame(animate);
+        }
+        animate();
+      })();
+
+      // ---- Typing Animation ----
+      (function() {
+        const phrases = [
+          'AIML Engineer',
+          'Python Developer',
+          'Web Developer',
+          'AI Enthusiast',
+          'Open to Internships',
+        ];
+        let pi = 0, ci = 0, deleting = false;
+        const el = document.getElementById('typedText');
+
+        function type() {
+          const phrase = phrases[pi];
+          if (!deleting) {
+            el.textContent = phrase.slice(0, ci + 1);
+            ci++;
+            if (ci === phrase.length) { deleting = true; setTimeout(type, 1600); return; }
+          } else {
+            el.textContent = phrase.slice(0, ci - 1);
+            ci--;
+            if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+          }
+          setTimeout(type, deleting ? 55 : 90);
+        }
+        type();
+      })();
+
+      // ---- Scroll Reveal ----
+      (function() {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      })();
+
+      // ---- Load GitHub Projects ----
+      (function() {
+        const grid = document.getElementById('projects-grid');
+        const repos = [
+          { name: 'Portfolio', desc: 'My personal developer portfolio website.', url: 'https://github.com/gowthamipodapati-gowthami/Portfolio' },
+          { name: 'timestamp_project', desc: 'A project focused on timestamp processing and management.', url: 'https://github.com/gowthamipodapati-gowthami/timestamp_project' },
+          { name: 'sign-up-page', desc: 'A clean and modern sign-up page UI built with HTML & CSS.', url: 'https://github.com/gowthamipodapati-gowthami/sign-up-page' },
+          { name: '2-2sdc-impilicintintent', desc: 'Implicit intent-based Android app project.', url: 'https://github.com/gowthamipodapati-gowthami/2-2sdc-impilicintintent' },
+          { name: '2-2sdc-quizapp', desc: 'An Android quiz application with multiple choice questions.', url: 'https://github.com/gowthamipodapati-gowthami/2-2sdc-quizapp' },
+          { name: '2-2sdc-clgwebsite', desc: 'A college website clone project.', url: 'https://github.com/gowthamipodapati-gowthami/2-2sdc-clgwebsite' },
+        ];
+
+        const icons = ['🌐', '⏱️', '📝', '📱', '🧠', '🏫'];
+
+        grid.innerHTML = repos.map((repo, i) => `
+          <a href="${repo.url}" target="_blank" style="text-decoration:none; display:block;" class="glass glass-hover" style-extra="border-radius:20px;">
+            <div style="padding:1.75rem; border-radius:20px;" class="glass-hover">
+              <div style="font-size:2rem; margin-bottom:1rem;">${icons[i]}</div>
+              <h3 style="font-size:1rem; font-weight:700; color:#e2e8f0; margin:0 0 0.5rem; font-family:'JetBrains Mono',monospace;">${repo.name}</h3>
+              <p style="color:#64748b; font-size:0.875rem; line-height:1.6; margin:0 0 1.25rem;">${repo.desc}</p>
+              <span style="font-size:0.75rem; color:#00d4ff; font-family:'JetBrains Mono',monospace; letter-spacing:0.05em;">View on GitHub →</span>
+            </div>
+          </a>
+        `).join('');
+      })();
+
+    </script>
+
+    <style>
+      @media (max-width: 768px) {
+        .about-grid { grid-template-columns: 1fr !important; }
+      }
+    </style>
+
+  </body>
 </html>
